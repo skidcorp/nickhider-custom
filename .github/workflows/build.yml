@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - run: chmod +x ./gradlew
+
+      - run: ./gradlew :1.8.9-ornithe:build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stream-hider-1.8.9
+          path: |
+            versions/1.8.9-ornithe/build/libs/*.jar
+            !versions/1.8.9-ornithe/build/libs/*-sources.jar
+            !versions/1.8.9-ornithe/build/libs/*-dev.jar
+          if-no-files-found: error

@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "name": "${mod_name}",
+    "description": "${mod_description}",
+    "authors": [
+        "Deftu"
+    ],
+    "icon": "assets/streamhider/logo.png",
+    "contact": {
+        "homepage": "https://deftu.dev/",
+        "sources": "https://github.com/skidcorp/nickhider-custom"
+    },
+    "license": "AGPL-3.0-or-later",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            {
+                "adapter": "kotlin",
+                "value": "dev.deftu.streamhider.StreamHider"
+            }
+        ]
+    },
+    "mixins": [
+        "streamhider.mixins.json"
+    ],
+    "depends": {
+        "minecraft": "${minecraft_version_range}",
+        "fabricloader": ">=${loader_version}",
+        "java": ">=${java_version}",
+        "fabric-language-kotlin": "*",
+        "oneconfigv1": ">=${oneconfig_version}",
+        "polycompose": ">=3.2.1"
+    },
+    "breaks": {
+        "polyplus": "<2.6.2"
+    }
+}

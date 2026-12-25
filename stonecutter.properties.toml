@@ -1,0 +1,7 @@
+mod.id = "streamhider"
+mod.name = "Stream Hider"
+mod.group = "dev.deftu"
+mod.version = "1.2.0"
+mod.description = "Hides your name, nickname, skin and other players while you stream, with coloured custom names. Modified from Deftu's Stream Hider."
+
+deps.oneconfig = "1.12.1"
